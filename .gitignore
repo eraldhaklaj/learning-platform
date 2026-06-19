@@ -1,0 +1,16 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Node / tooling (none required to run, but in case you add a dev server)
+node_modules/
+npm-debug.log*
+*.log
+
+# Netlify
+.netlify/
+
+# Build output (only if you later add a bundler)
+dist/

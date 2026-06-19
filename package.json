@@ -1,0 +1,13 @@
+{
+  "name": "defi-decoded",
+  "version": "1.0.0",
+  "description": "DeFi Decoded — an interactive, offline, beginner-to-advanced tutorial on Decentralized Finance. Pure static site (no build).",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes serve . -l 8000",
+    "start": "npx --yes serve . -l 8000"
+  },
+  "keywords": ["defi", "ethereum", "tutorial", "education", "blockchain", "interactive"],
+  "license": "MIT"
+}
