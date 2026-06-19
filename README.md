@@ -67,6 +67,38 @@ research/             # the source research the content was built from (8 deep-d
 | `t` | Toggle dark/light theme |
 | `Esc` | Close search |
 
+## Deploy to Netlify
+
+This is a **static site with no build step**, so deploying is trivial. `netlify.toml`
+already declares `publish = "."` and an empty build command, so Netlify auto-detects everything.
+
+### Option A — GitHub → Netlify (recommended; auto-deploys on every push)
+1. Create an empty repo at <https://github.com/new> (e.g. `defi-decoded`) — no README/license.
+2. Push this repo:
+   ```bash
+   git remote add origin https://github.com/<your-username>/defi-decoded.git
+   git push -u origin main
+   ```
+   (Have the GitHub CLI? `gh repo create defi-decoded --public --source=. --push` does steps 1–2 in one go.)
+3. On Netlify: **Add new site → Import an existing project → GitHub →** pick the repo.
+   - Build command: *(leave blank)* · Publish directory: `.` (already in `netlify.toml`).
+4. Deploy. Every future `git push` redeploys automatically.
+
+### Option B — Drag & drop (no GitHub needed)
+Open <https://app.netlify.com/drop> and drag this folder onto the page.
+
+### Option C — Netlify CLI
+```bash
+npm i -g netlify-cli
+netlify deploy --prod --dir=.
+```
+
+### Local preview
+```bash
+npm run dev     # serves at http://localhost:8000  (uses `npx serve`, no install needed)
+```
+…or just double-click `index.html` — it runs straight from the file system, no server required.
+
 ---
 
 *Built with deep research verified against 2025–2026 sources (see `research/`).*
